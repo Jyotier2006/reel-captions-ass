@@ -42,10 +42,8 @@ nothing to install beyond Python itself and nothing phoning home.
 
 ## Install
 
-Not on PyPI yet — install from GitHub:
-
 ```bash
-pip install git+https://github.com/namankumarchotia-jpg/reel-captions-ass.git
+pip install reel-captions-ass
 ```
 
 ## Example (10 lines)
