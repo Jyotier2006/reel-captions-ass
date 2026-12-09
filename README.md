@@ -107,6 +107,12 @@ This is a style opinion (no numbered lists, no colon headings, at
 most one hashtag, no AI-sounding phrases). Pass your own `banned`
 list, or `[]` to skip the phrase check.
 
+### Empty transcripts
+
+An empty list is valid. `write_captions([], out_dir)` returns an event count of
+zero, writes an ASS header with no dialogue, and creates an empty SRT file.
+Check the returned `events` count if your workflow requires visible captions.
+
 ## Edit presets
 
 `EDIT_PRESETS` in `reel_captions_ass.styles` holds four whole-edit

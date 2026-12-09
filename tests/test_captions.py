@@ -146,3 +146,11 @@ def test_cli_quiet_still_writes_identical_caption_files(tmp_path, capsys):
     assert (out, err) == ("", "")
     for filename in ("captions.ass", "captions.srt"):
         assert (quiet / filename).read_bytes() == (normal / filename).read_bytes()
+
+
+def test_write_empty_transcript(tmp_path):
+    result = write_captions([], tmp_path)
+    ass = Path(result["ass_path"]).read_text(encoding="utf-8")
+    assert "[Events]" in ass and "Dialogue:" not in ass
+    assert Path(result["srt_path"]).read_bytes() == b""
+    assert result["events"] == 0
